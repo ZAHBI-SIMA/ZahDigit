@@ -17,6 +17,7 @@ import { logout } from "../login/actions";
 
 const navigation = [
   { href: "/admin", label: "Demandes" },
+  { href: "/admin/realisations", label: "Réalisations" },
   { href: "/admin/reglages", label: "Réglages" },
 ];
 

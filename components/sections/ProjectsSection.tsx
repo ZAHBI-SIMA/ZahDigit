@@ -1,7 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { ProjectCard } from "@/components/cards/ProjectCard";
-import { videoProjects } from "@/content/realisations";
+import { videoProjects, type Project } from "@/content/realisations";
 
 /**
  * Arguments de confiance affichés tant qu'aucune vidéo n'est publiée.
@@ -16,8 +16,12 @@ import { videoProjects } from "@/content/realisations";
  */
 const trustSignals: { title: string; description: string }[] = [];
 
-export function ProjectsSection() {
-  const hasVideos = videoProjects.length > 0;
+export function ProjectsSection({ projects }: { projects?: Project[] }) {
+  // Les réalisations viennent de la base quand elle répond. Sans prop,
+  // on retombe sur celles écrites dans le code : la section reste donc
+  // utilisable telle quelle, y compris hors contexte de page.
+  const liste = projects ?? videoProjects;
+  const hasVideos = liste.length > 0;
 
   return (
     <Section tone="light">
@@ -41,7 +45,7 @@ export function ProjectsSection() {
 
       {hasVideos ? (
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {videoProjects.map((project) => (
+          {liste.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>

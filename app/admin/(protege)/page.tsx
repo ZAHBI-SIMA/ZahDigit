@@ -9,6 +9,8 @@ import {
 } from "@/lib/db/lead-types";
 
 import { LeadCard } from "./LeadCard";
+import { getDatabaseStatus } from "@/lib/db/status";
+import { DatabaseNotice } from "./DatabaseNotice";
 
 export const metadata = { title: "Demandes" };
 
@@ -25,28 +27,17 @@ export default async function AdminDemandesPage({
   const { statut } = await searchParams;
   const filter = statut && isLeadStatus(statut) ? statut : undefined;
 
-  const [leads, counts] = await Promise.all([listLeads(filter), countByStatus()]);
+  const [leads, counts, etatBase] = await Promise.all([
+    listLeads(filter),
+    countByStatus(),
+    getDatabaseStatus(),
+  ]);
 
   // listLeads renvoie null — et non un tableau vide — quand la base n'est
   // pas configurée. La distinction compte : « aucune demande » et « je ne
   // peux pas lire les demandes » appellent des messages opposés.
   if (leads === null) {
-    return (
-      <div className="rounded-xl border border-orange/30 bg-orange/10 p-6">
-        <h1 className="text-lg font-semibold text-orange">
-          Base de données non connectée
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-white/70">
-          La variable{" "}
-          <code className="text-orange">SUPABASE_SERVICE_ROLE_KEY</code> est
-          absente du fichier <code className="text-orange">.env.local</code>.
-          Les demandes envoyées depuis le formulaire de contact ne sont ni
-          enregistrées ni affichées ici tant qu&apos;elle n&apos;est pas
-          renseignée. Copiez-la depuis la console Supabase (Project
-          Settings &rarr; API), puis redémarrez le serveur.
-        </p>
-      </div>
-    );
+    return <DatabaseNotice status={etatBase === "ok" ? "erreur" : etatBase} />;
   }
 
   const total = Object.values(counts ?? {}).reduce((sum, n) => sum + n, 0);

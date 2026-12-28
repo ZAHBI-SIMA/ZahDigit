@@ -7,14 +7,17 @@ import { MethodSection } from "@/components/sections/MethodSection";
 import { DifferentiationSection } from "@/components/sections/DifferentiationSection";
 import { InsuranceCtaSection } from "@/components/sections/InsuranceCtaSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { getPublishedProjects } from "@/lib/db/projects";
 
-export default function Home() {
+export default async function Home() {
+  const { video: videoPublies } = await getPublishedProjects();
+
   return (
     <>
       <Hero />
       <ServicesSection />
       <WhyUsSection />
-      <ProjectsSection />
+      <ProjectsSection projects={videoPublies} />
       <PricingSection />
       <MethodSection />
       <InsuranceCtaSection />

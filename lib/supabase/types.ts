@@ -27,6 +27,33 @@ export type AppSettingRow = {
   updated_at: string;
 };
 
+
+/** Réalisation du portfolio, gérée depuis /admin/realisations. */
+export type ProjectRow = {
+  id: number;
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+  aspect: string;
+  platform: string | null;
+  client: string | null;
+  year: number | null;
+  sector: string | null;
+  duration: string | null;
+  project_type: string | null;
+  video_url: string | null;
+  cover_image: string | null;
+  live_url: string | null;
+  problem: string | null;
+  solution: string | null;
+  secondary: boolean;
+  published: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -45,6 +72,16 @@ export type Database = {
         Row: AppSettingRow;
         Insert: { key: string; value: string; updated_at?: string };
         Update: Partial<AppSettingRow>;
+        Relationships: [];
+      };
+      projects: {
+        Row: ProjectRow;
+        Insert: Omit<ProjectRow, "id" | "created_at" | "updated_at"> & {
+          id?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<ProjectRow>;
         Relationships: [];
       };
     };

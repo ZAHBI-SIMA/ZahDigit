@@ -5,11 +5,19 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
-import { projects, getProjectBySlug } from "@/content/realisations";
+import { projects } from "@/content/realisations";
+import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/db/projects";
 import { PortfolioVideo } from "@/components/media/PortfolioVideo";
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+/**
+ * Pages prégénérées au build. Une réalisation ajoutée ensuite depuis le
+ * back-office n'y figure pas : Next la rend alors à la demande, puis la
+ * met en cache. Rien n'est donc perdu, et `revalidatePath` dans l'action
+ * de création force le rafraîchissement immédiat.
+ */
+export async function generateStaticParams() {
+  const { video, digital } = await getPublishedProjects();
+  return [...video, ...digital].map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -18,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getPublishedProjectBySlug(slug);
   if (!project) return {};
 
   return {
@@ -49,7 +57,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getPublishedProjectBySlug(slug);
 
   if (!project) {
     notFound();

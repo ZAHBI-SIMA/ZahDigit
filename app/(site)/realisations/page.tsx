@@ -3,7 +3,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
 import { ProjectCard } from "@/components/cards/ProjectCard";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
-import { projects } from "@/content/realisations";
+import { getPublishedProjects } from "@/lib/db/projects";
 
 export const metadata: Metadata = {
   title: "Réalisations",
@@ -12,7 +12,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/realisations" },
 };
 
-export default function RealisationsPage() {
+export default async function RealisationsPage() {
+  const { video, digital } = await getPublishedProjects();
+  const projects = [...video, ...digital];
+
   return (
     <>
       <PageHero

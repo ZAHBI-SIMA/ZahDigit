@@ -139,7 +139,7 @@ export async function countByStatus(): Promise<Record<string, number> | null> {
         .from("leads")
         .select("*", { count: "exact", head: true })
         .eq("status", status);
-      return { status, count: count ?? 0, error };
+      return { status, count, error };
     }),
   );
 
@@ -149,8 +149,17 @@ export async function countByStatus(): Promise<Record<string, number> | null> {
     return null;
   }
 
+  // Une requête HEAD n'a pas de corps : sur une table inexistante,
+  // PostgREST répond 404 mais supabase-js n'a aucun JSON à analyser et
+  // rend `error: null`. Seul `count` resté nul trahit alors l'échec —
+  // sans ce test, le tableau de bord afficherait des zéros rassurants.
+  if (resultats.every((r) => r.count === null)) {
+    console.error("[admin] Comptage sans réponse — la table leads existe-t-elle ?");
+    return null;
+  }
+
   const counts: Record<string, number> = {};
-  for (const r of resultats) counts[r.status] = r.count;
+  for (const r of resultats) counts[r.status] = r.count ?? 0;
   return counts;
 }
 

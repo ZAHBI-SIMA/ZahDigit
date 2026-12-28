@@ -43,6 +43,42 @@ create table if not exists public.app_settings (
   updated_at timestamptz not null default now()
 );
 
+-- Réalisations du portfolio, gérées depuis /admin/realisations.
+-- Tant que cette table est vide, le site sert les réalisations écrites
+-- dans content/realisations.ts : la bascule se fait sans rupture.
+create table if not exists public.projects (
+  id           bigserial   primary key,
+  slug         text        not null unique,
+  name         text        not null,
+  category     text        not null,
+  description  text        not null,
+  -- Format de la vignette et du lecteur : « 9:16 » ou « 16:9 »
+  aspect       text        not null default '16:9',
+  platform     text,
+  client       text,
+  year         integer,
+  sector       text,
+  duration     text,
+  project_type text,
+  -- URL de la vidéo : fichier Supabase Storage, YouTube ou Vimeo
+  video_url    text,
+  cover_image  text,
+  live_url     text,
+  problem      text,
+  solution     text,
+  -- Projet digital : affiché à part, sans mise en avant
+  secondary    boolean     not null default false,
+  -- Un brouillon reste invisible du public
+  published    boolean     not null default false,
+  -- Ordre d'affichage, le plus petit en premier
+  sort_order   integer     not null default 0,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
+create index if not exists projects_published_idx
+  on public.projects (published, sort_order);
+
 -- =====================================================================
 --  SÉCURITÉ — ne pas retirer
 --
@@ -61,3 +97,4 @@ create table if not exists public.app_settings (
 -- =====================================================================
 alter table public.leads        enable row level security;
 alter table public.app_settings enable row level security;
+alter table public.projects     enable row level security;

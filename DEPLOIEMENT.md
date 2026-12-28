@@ -8,7 +8,7 @@ l'application Node.js). Aucune ne doit être placée dans un fichier du dépôt 
 
 | Variable | Valeur | Secret |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://www.zahdigit.com` | non |
+| `NEXT_PUBLIC_SITE_URL` | `https://zahdigit.pro` | non |
 | `ADMIN_EMAIL` | `admin@zahdigit.com` | non |
 | `ADMIN_PASSWORD_HASH` | à copier depuis `.env.local` | **oui** |
 | `ADMIN_SESSION_SECRET` | à générer, voir plus bas | **oui** |
@@ -93,7 +93,7 @@ prérendues obsolètes.
 
 ## Vérifications après mise en ligne
 
-- `https://www.zahdigit.com/admin` redirige vers l'écran de connexion
+- `https://zahdigit.pro/admin` redirige vers l'écran de connexion
 - La connexion aboutit au tableau de bord
 - Une demande envoyée depuis `/contact` apparaît dans l'admin
-- `https://www.zahdigit.com/sitemap.xml` ne contient aucun `localhost`
+- `https://zahdigit.pro/sitemap.xml` ne contient aucun `localhost`

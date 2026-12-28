@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "ZahDigit",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.zahdigit.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zahdigit.pro",
   description:
     "Agence de production vidéo en Côte d'Ivoire : publicités, contenus UGC et vidéos de marque conçus pour vos campagnes, du script à la livraison multi-formats.",
   locale: "fr_FR",

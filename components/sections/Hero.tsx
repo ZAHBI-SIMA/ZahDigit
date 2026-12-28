@@ -92,14 +92,26 @@ export function Hero() {
           </dl>
         </div>
 
-        {/* Vitrine : une production réelle plutôt qu'un emplacement vide */}
-        <div className="relative mx-auto w-full max-w-[17rem] sm:max-w-[19rem] lg:mr-0">
-          {/* Cadre décalé : garde le rappel de planche de storyboard */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-4 -top-4 hidden aspect-[9/16] w-full rounded-2xl border border-white/10 lg:block"
-          />
-          <HeroVideo />
+        {/* Vitrine : deux productions réelles, dans deux formats distincts.
+            Alignées par le bas, la verticale dépasse en haut : la différence
+            de format se lit d'un coup d'œil, sans légende à lire. */}
+        <div className="relative mx-auto w-full max-w-[21rem] sm:max-w-[24rem] lg:mr-0">
+          <div className="grid grid-cols-2 items-end gap-3 sm:gap-4">
+            <HeroVideo
+              src="/videos/hero-ugc.mp4"
+              poster="/videos/hero-ugc-poster.jpg"
+              badge="UGC · 9:16"
+              ratio="9/16"
+              label="Exemple de contenu UGC produit par ZahDigit"
+            />
+            <HeroVideo
+              src="/videos/hero-sac.mp4"
+              poster="/videos/hero-sac-poster.jpg"
+              badge="Pub · 1:1"
+              ratio="1/1"
+              label="Exemple de publicité produit tournée par ZahDigit"
+            />
+          </div>
         </div>
       </Container>
     </section>

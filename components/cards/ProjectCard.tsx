@@ -1,17 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Project } from "@/content/realisations";
+import { aspectRatioCss, type Project } from "@/content/realisations";
 
 export function ProjectCard({ project }: { project: Project }) {
   const detailHref = `/realisations/${project.slug}`;
-  const isVertical = project.aspect === "9:16";
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-light-gray bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(31,46,66,0.25)]">
       <Link
         href={detailHref}
         className="relative block w-full overflow-hidden bg-navy"
-        style={{ aspectRatio: isVertical ? "9 / 16" : "16 / 9" }}
+        style={{ aspectRatio: aspectRatioCss(project.aspect) }}
       >
         {project.coverImage ? (
           <Image

@@ -8,7 +8,7 @@ import { getPublishedProjects } from "@/lib/db/projects";
 export const metadata: Metadata = {
   title: "Réalisations",
   description:
-    "Découvrez les projets digitaux conçus par notre agence : sites web, applications web et mobiles pensés pour avoir un impact réel.",
+    "Publicités, contenus UGC et vidéos de marque produits par ZahDigit pour des entreprises en Côte d'Ivoire.",
   alternates: { canonical: "/realisations" },
 };
 
@@ -20,8 +20,8 @@ export default async function RealisationsPage() {
     <>
       <PageHero
         eyebrow="Réalisations"
-        title="Des projets conçus pour avoir un impact."
-        description="Une sélection de projets digitaux que nous avons conçus et développés pour nos clients."
+        title="Nos dernières productions."
+        description="Une sélection de publicités, de contenus UGC et de vidéos de marque livrés à nos clients."
         breadcrumb={[{ label: "Accueil", href: "/" }, { label: "Réalisations" }]}
       />
 

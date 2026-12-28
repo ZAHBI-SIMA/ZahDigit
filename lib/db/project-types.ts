@@ -7,7 +7,7 @@
  * compilation.
  */
 
-export const PROJECT_ASPECTS = ["16:9", "9:16"] as const;
+export const PROJECT_ASPECTS = ["16:9", "9:16", "1:1"] as const;
 export type ProjectAspect = (typeof PROJECT_ASPECTS)[number];
 
 export function isProjectAspect(value: string): value is ProjectAspect {
@@ -17,6 +17,7 @@ export function isProjectAspect(value: string): value is ProjectAspect {
 export const ASPECT_LABELS: Record<ProjectAspect, string> = {
   "16:9": "Horizontal — publicité, film de marque",
   "9:16": "Vertical — UGC, Reels, TikTok",
+  "1:1": "Carré — fil Instagram, Facebook",
 };
 
 export type AdminProject = {

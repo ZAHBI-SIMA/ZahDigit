@@ -21,7 +21,7 @@ l'application Node.js). Aucune ne doit être placée dans un fichier du dépôt 
 `DATABASE_URL` n'est pas nécessaire : l'application passe par l'API REST de
 Supabase, en HTTPS. Voir le piège IPv6 plus bas.
 
-## Quatre pièges à connaître
+## Cinq pièges à connaître
 
 ### 1. Le caractère `$` tronque silencieusement une valeur
 
@@ -39,7 +39,17 @@ En développement, cette variable vaut `http://localhost:3000`. Si elle reste
 ainsi en production, le `sitemap.xml`, les balises canoniques et les aperçus
 partagés sur les réseaux sociaux pointeront tous vers `localhost`.
 
-### 3. `ADMIN_SESSION_SECRET` doit faire au moins 32 caractères
+### 3. Les variables `NEXT_PUBLIC_` sont figées à la construction
+
+Next.js ne lit pas `NEXT_PUBLIC_SITE_URL` au démarrage du serveur : il en
+inscrit la valeur **dans le code compilé**, pendant `npm run build`.
+
+Conséquence : la définir après la construction n'a aucun effet, et elle
+gardera la valeur présente au moment du build. Si tu la corriges, il faut
+reconstruire, pas seulement redémarrer. Les autres variables du tableau,
+elles, sont bien lues à l'exécution.
+
+### 4. `ADMIN_SESSION_SECRET` doit faire au moins 32 caractères
 
 En dessous, le serveur lève une exception au lieu de se rabattre sur une
 valeur par défaut : un secret faible signerait des cookies falsifiables.
@@ -51,7 +61,7 @@ l'un ne compromette pas l'autre. Pour en générer un :
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-### 4. L'hôte direct de Supabase ne résout qu'en IPv6
+### 5. L'hôte direct de Supabase ne résout qu'en IPv6
 
 `db.<ref>.supabase.co` n'a plus d'adresse IPv4. Si tu repasses un jour par
 une connexion PostgreSQL directe, utilise la chaîne du **pooler**

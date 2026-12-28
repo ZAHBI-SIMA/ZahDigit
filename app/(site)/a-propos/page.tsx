@@ -8,36 +8,57 @@ import { services } from "@/content/services";
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "Découvrez notre mission, notre vision, nos valeurs et notre approche : un partenaire technologique qui combine stratégie, design et technologie.",
+    "Agence de production de publicités et de contenus UGC en Côte d'Ivoire. Notre mission, notre façon de travailler et les engagements que nous tenons sur chaque tournage.",
   alternates: { canonical: "/a-propos" },
 };
 
+/**
+ * Engagements tenables, volontairement sans chiffre.
+ *
+ * Un prospect vérifie les chiffres qu'on lui annonce ; une promesse de
+ * méthode, elle, se constate au premier projet. Aucune mention d'années
+ * d'expérience ni de nombre de clients tant que ces données ne sont pas
+ * exactes.
+ */
 const values = [
   {
-    title: "UX/UI",
+    title: "L'objectif avant l'esthétique",
     description:
-      "Des interfaces pensées pour être intuitives, accessibles et agréables à utiliser.",
+      "Une belle vidéo qui ne vend rien reste une dépense. Chaque plan sert une intention commerciale définie avant le tournage.",
   },
   {
-    title: "Technologie",
-    description: "Des architectures modernes, sécurisées et évolutives.",
+    title: "Plusieurs angles",
+    description:
+      "Un même produit se raconte de plusieurs façons. Nous livrons des variantes testables plutôt qu'une version unique à défendre.",
   },
   {
-    title: "Performance",
+    title: "Prête à diffuser",
     description:
-      "Optimisation du temps de chargement, SEO technique et Core Web Vitals.",
+      "Formats, sous-titres et déclinaisons livrés aux dimensions de chaque plateforme. Rien à retoucher avant publication.",
   },
   {
-    title: "Accompagnement",
+    title: "Des droits clairs",
     description:
-      "Accompagnement du cadrage jusqu&apos;au déploiement et à l&apos;évolution du produit.",
+      "Ce que vous pouvez diffuser, où et pendant combien de temps, est écrit noir sur blanc avant le premier tournage.",
   },
 ];
 
 const pillars = [
-  { title: "Stratégie", description: "Comprendre avant de développer." },
-  { title: "Design", description: "Créer des expériences intuitives." },
-  { title: "Technologie", description: "Construire des solutions fiables et évolutives." },
+  {
+    title: "Comprendre",
+    description:
+      "À qui la vidéo s'adresse, ce qu'elle doit déclencher, et sur quelle plateforme elle sera vue.",
+  },
+  {
+    title: "Tourner",
+    description:
+      "Scripts, cadrage, lumière et direction. La préparation évite les reprises coûteuses.",
+  },
+  {
+    title: "Décliner",
+    description:
+      "Montage, voix, sous-titres, puis adaptation aux formats vertical, carré et horizontal.",
+  },
 ];
 
 export default function AProposPage() {
@@ -45,8 +66,8 @@ export default function AProposPage() {
     <>
       <PageHero
         eyebrow="À propos"
-        title="Un partenaire technologique, pas un simple prestataire."
-        description="Nous concevons des expériences et des produits digitaux qui contribuent à la croissance des entreprises, en combinant stratégie, UX/UI, technologie et performance."
+        title="Des vidéos conçues pour vendre, pas pour décorer."
+        description="Nous produisons des publicités et des contenus UGC pour les marques ivoiriennes : de l'écriture du script à la livraison des formats, avec un objectif commercial posé dès le départ."
         breadcrumb={[{ label: "Accueil", href: "/" }, { label: "À propos" }]}
       />
 
@@ -55,19 +76,20 @@ export default function AProposPage() {
           <div>
             <h2 className="text-2xl font-bold text-navy sm:text-3xl">Notre mission</h2>
             <p className="mt-4 text-base leading-relaxed text-gray">
-              Transformer les idées, besoins métier et problématiques business de
-              nos clients en solutions digitales performantes — sites web,
-              applications web et mobiles conçus pour développer leur activité,
-              améliorer leur expérience client et accélérer leur croissance.
+              Donner aux marques ivoiriennes des vidéos qui tiennent la
+              comparaison avec les campagnes internationales, sans leurs
+              budgets ni leurs délais. Publicités produit, contenus UGC,
+              formats réseaux sociaux : des images pensées pour convertir,
+              livrées prêtes à diffuser.
             </p>
           </div>
           <div>
             <h2 className="text-2xl font-bold text-navy sm:text-3xl">Notre vision</h2>
             <p className="mt-4 text-base leading-relaxed text-gray">
-              Être reconnus comme une agence moderne, technologique, fiable et
-              créative, capable de développer des produits digitaux complexes et
-              de devenir, pour chaque client, un véritable partenaire de
-              croissance plutôt qu&apos;un simple exécutant.
+              Qu&apos;une entreprise à Abidjan n&apos;ait plus à choisir entre une
+              vidéo bâclée et une production hors de prix. Nous voulons être
+              le partenaire qui transforme un budget publicitaire en chiffre
+              d&apos;affaires mesurable, campagne après campagne.
             </p>
           </div>
         </div>
@@ -76,12 +98,18 @@ export default function AProposPage() {
       <Section tone="neutral">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold text-navy sm:text-4xl">Notre approche</h2>
+          <p className="mt-4 text-base leading-relaxed text-gray">
+            Trois temps, toujours les mêmes, parce qu&apos;ils évitent la
+            reprise de tournage — le poste qui fait déraper un budget.
+          </p>
         </div>
         <div className="mt-14 grid gap-8 sm:grid-cols-3">
           {pillars.map((pillar) => (
             <div key={pillar.title} className="text-center">
               <h3 className="text-lg font-semibold text-orange">{pillar.title}</h3>
-              <p className="mt-2 text-sm text-gray">{pillar.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-gray">
+                {pillar.description}
+              </p>
             </div>
           ))}
         </div>
@@ -89,7 +117,9 @@ export default function AProposPage() {
 
       <Section tone="light">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold text-navy sm:text-4xl">Nos valeurs</h2>
+          <h2 className="text-3xl font-bold text-navy sm:text-4xl">
+            Nos engagements
+          </h2>
         </div>
         <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((value) => (
@@ -105,7 +135,7 @@ export default function AProposPage() {
 
       <Section tone="neutral">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold text-navy sm:text-4xl">Nos expertises</h2>
+          <h2 className="text-3xl font-bold text-navy sm:text-4xl">Nos prestations</h2>
         </div>
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
@@ -118,9 +148,9 @@ export default function AProposPage() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold text-navy sm:text-4xl">Notre équipe</h2>
           <p className="mt-4 text-base leading-relaxed text-gray">
-            Une équipe pluridisciplinaire réunissant stratégie, UX/UI design,
-            développement front-end et back-end, et accompagnement projet —
-            mobilisée du cadrage jusqu&apos;à l&apos;évolution de chaque produit digital.
+            Écriture, réalisation, cadrage, montage et motion design réunis
+            sous un même toit. Un seul interlocuteur du brief à la livraison,
+            sans chaîne de sous-traitance qui allonge les délais.
           </p>
         </div>
       </Section>

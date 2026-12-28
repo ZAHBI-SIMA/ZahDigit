@@ -7,7 +7,7 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 export const metadata: Metadata = {
   title: "Méthode",
   description:
-    "Discovery, UX/UI Design, développement, tests, déploiement, évolution : découvrez notre méthode de travail, du cadrage à la mise en production.",
+    "Brief, scripts, tournage, montage, livraison : les cinq étapes d'une production vidéo chez ZahDigit, avec un livrable identifié à chacune.",
   alternates: { canonical: "/methode" },
 };
 
@@ -18,8 +18,8 @@ export default function MethodePage() {
     <>
       <PageHero
         eyebrow="Notre méthode"
-        title="Une méthode claire. Un projet maîtrisé."
-        description="Chaque projet suit un processus structuré, du cadrage fonctionnel à l'évolution continue du produit, avec un livrable identifié à chaque étape."
+        title="Cinq étapes, aucune mauvaise surprise."
+        description="Du brief à la livraison, chaque étape a son livrable et sa validation. Vous savez à tout moment où en est votre vidéo, et ce qu'il reste à faire."
         breadcrumb={[{ label: "Accueil", href: "/" }, { label: "Méthode" }]}
       />
 
@@ -39,7 +39,7 @@ export default function MethodePage() {
             ))}
           </div>
           <p className="mt-8 text-2xl font-bold text-orange sm:text-3xl">
-            = Site web commercial performant
+            = Une vidéo qui fait vendre
           </p>
         </div>
       </Section>

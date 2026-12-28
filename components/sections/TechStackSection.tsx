@@ -6,7 +6,7 @@ export function TechStackSection() {
     <Section tone="neutral">
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-3xl font-bold text-navy sm:text-4xl">
-          Une stack technique moderne et fiable.
+          Livré prêt à publier, sans retouche.
         </h2>
       </div>
       <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">

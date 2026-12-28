@@ -3,6 +3,7 @@ import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/layout/Logo";
 import { mainNav, footerLegalNav } from "@/lib/navigation";
 import { siteConfig } from "@/lib/site-config";
+import { services } from "@/content/services";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 
 export function Footer() {
@@ -14,8 +15,9 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
-            Nous concevons des expériences et des produits digitaux qui
-            contribuent à la croissance des entreprises.
+            Agence de production de publicités et de contenus UGC à
+            Abidjan. Des vidéos pensées pour vendre, livrées prêtes à
+            diffuser.
           </p>
           <div className="mt-4 flex flex-col gap-2.5 text-sm font-medium text-white">
             <a
@@ -55,31 +57,16 @@ export function Footer() {
             Services
           </h3>
           <ul className="mt-4 space-y-3 text-sm">
-            <li>
-              <Link href="/services/sites-web" className="hover:text-orange">
-                Sites web
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/applications-web" className="hover:text-orange">
-                Applications web
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/applications-mobiles" className="hover:text-orange">
-                Applications mobiles
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/ui-ux-design" className="hover:text-orange">
-                UI/UX Design
-              </Link>
-            </li>
-            <li>
-              <Link href="/services/solutions-sur-mesure" className="hover:text-orange">
-                Solutions sur mesure
-              </Link>
-            </li>
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="hover:text-orange"
+                >
+                  {service.name}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

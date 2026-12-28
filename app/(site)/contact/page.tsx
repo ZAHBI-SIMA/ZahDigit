@@ -8,7 +8,7 @@ import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Parlez-nous de votre projet digital et obtenez une première estimation. Sites web, applications web et mobiles, solutions sur mesure.",
+    "Parlez-nous de votre projet vidéo et obtenez un devis : publicité produit, contenu UGC, motion design. Abidjan et toute la Côte d'Ivoire.",
   alternates: { canonical: "/contact" },
 };
 

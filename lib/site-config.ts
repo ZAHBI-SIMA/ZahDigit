@@ -4,7 +4,7 @@ export const siteConfig = {
   description:
     "Agence de production vidéo en Côte d'Ivoire : publicités, contenus UGC et vidéos de marque conçus pour vos campagnes, du script à la livraison multi-formats.",
   locale: "fr_FR",
-  email: "contact@zahdigit.com",
+  email: "contact@zahdigit.pro",
   /** Affiché tel quel sur le site */
   phone: "07 05 92 09 96",
   /** Format international pour les liens tel: (Côte d'Ivoire, +225) */

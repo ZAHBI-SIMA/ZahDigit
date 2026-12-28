@@ -14,14 +14,14 @@ l'application Node.js). Aucune ne doit être placée dans un fichier du dépôt 
 | `ADMIN_SESSION_SECRET` | à générer, voir plus bas | **oui** |
 | `SUPABASE_URL` | `https://miwouxwcyewqrsihoyqx.supabase.co` | non |
 | `SUPABASE_SERVICE_ROLE_KEY` | console Supabase → Project Settings → API | **oui** |
-| `CONTACT_FROM_EMAIL` | `contact@zahdigit.com` | non |
-| `CONTACT_NOTIFICATION_EMAIL` | `info@zahdigit.com` | non |
+| `CONTACT_FROM_EMAIL` | `contact@zahdigit.pro` | non |
+| `CONTACT_NOTIFICATION_EMAIL` | `info@zahdigit.pro` | non |
 | `RESEND_API_KEY` | facultative, pour les emails de confirmation | **oui** |
 
 `DATABASE_URL` n'est pas nécessaire : l'application passe par l'API REST de
 Supabase, en HTTPS. Voir le piège IPv6 plus bas.
 
-## Cinq pièges à connaître
+## Six pièges à connaître
 
 ### 1. Le caractère `$` tronque silencieusement une valeur
 
@@ -61,7 +61,22 @@ l'un ne compromette pas l'autre. Pour en générer un :
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-### 5. L'hôte direct de Supabase ne résout qu'en IPv6
+### 5. Envoyer depuis `@zahdigit.pro` demande de prouver le domaine
+
+`CONTACT_FROM_EMAIL` vaut `contact@zahdigit.pro`. Un prestataire d'envoi
+comme Resend refuse d'expédier au nom d'un domaine qu'on ne lui a pas
+prouvé : il faut d'abord ajouter le domaine dans son tableau de bord, puis
+publier les enregistrements DNS qu'il indique (SPF, DKIM).
+
+Sans cette étape, les emails partent en erreur ou atterrissent en
+indésirables. `contact@zahdigit.pro` doit par ailleurs exister réellement
+pour recevoir les réponses de tes prospects.
+
+Note : `ADMIN_EMAIL` reste volontairement `admin@zahdigit.com`. C'est
+l'identifiant de connexion au back-office, lié au haché du mot de passe —
+le modifier fermerait l'accès.
+
+### 6. L'hôte direct de Supabase ne résout qu'en IPv6
 
 `db.<ref>.supabase.co` n'a plus d'adresse IPv4. Si tu repasses un jour par
 une connexion PostgreSQL directe, utilise la chaîne du **pooler**

@@ -1,4 +1,4 @@
-import type { Project } from "@/content/realisations";
+import { aspectRatioCss, type Project } from "@/content/realisations";
 import { resolveVideoSource } from "@/lib/media/video-source";
 
 /**
@@ -18,12 +18,14 @@ export function PortfolioVideo({
   if (!project.videoUrl) return null;
 
   const source = resolveVideoSource(project.videoUrl);
-  const ratio = project.aspect === "9:16" ? "9 / 16" : "16 / 9";
+  const ratio = aspectRatioCss(project.aspect);
 
   // Une vidéo verticale ne doit pas occuper toute la largeur sur grand écran :
   // elle deviendrait démesurément haute.
+  // Un format non horizontal ne doit pas occuper toute la largeur sur
+  // grand écran : il deviendrait démesurément haut.
   const width =
-    project.aspect === "9:16" ? "mx-auto w-full max-w-sm" : "w-full";
+    project.aspect === "16:9" ? "w-full" : "mx-auto w-full max-w-sm";
 
   if (source.kind === "link") {
     return (

@@ -1,3 +1,26 @@
+/** Formats livrés : vertical pour les réseaux, carré pour les fils, horizontal pour la publicité. */
+export type ProjectAspect = "9:16" | "16:9" | "1:1";
+
+/**
+ * Ratio CSS correspondant à un format.
+ *
+ * Point unique de conversion : un `switch` exhaustif plutôt que des
+ * comparaisons « si vertical, sinon horizontal » dispersées, qui
+ * afficheraient un carré dans un cadre 16:9 sans la moindre erreur.
+ * Ajouter un format ici fait échouer la compilation partout où il
+ * manque, au lieu de produire un rendu faux.
+ */
+export function aspectRatioCss(aspect: ProjectAspect): string {
+  switch (aspect) {
+    case "9:16":
+      return "9 / 16";
+    case "1:1":
+      return "1 / 1";
+    case "16:9":
+      return "16 / 9";
+  }
+}
+
 export type ProjectResult = {
   label: string;
   value: string;
@@ -9,7 +32,7 @@ export type Project = {
   category: string;
   description: string;
   /** Ratio de la vignette : vertical pour l'UGC et les réseaux, horizontal pour la publicité */
-  aspect: "9:16" | "16:9";
+  aspect: ProjectAspect;
   /** Plateforme de diffusion principale, affichée sur la vignette */
   platform?: string;
   client?: string;

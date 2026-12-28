@@ -2,18 +2,23 @@ import { Hero } from "@/components/sections/Hero";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WhyUsSection } from "@/components/sections/WhyUsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { PricingSection } from "@/components/sections/PricingSection";
 import { MethodSection } from "@/components/sections/MethodSection";
 import { DifferentiationSection } from "@/components/sections/DifferentiationSection";
 import { InsuranceCtaSection } from "@/components/sections/InsuranceCtaSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { getPublishedProjects } from "@/lib/db/projects";
 
-export default function Home() {
+export default async function Home() {
+  const { video: videoPublies } = await getPublishedProjects();
+
   return (
     <>
       <Hero />
       <ServicesSection />
       <WhyUsSection />
-      <ProjectsSection />
+      <ProjectsSection projects={videoPublies} />
+      <PricingSection />
       <MethodSection />
       <InsuranceCtaSection />
       <DifferentiationSection />

@@ -5,10 +5,19 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
-import { projects, getProjectBySlug } from "@/content/realisations";
+import { projects } from "@/content/realisations";
+import { getPublishedProjectBySlug, getPublishedProjects } from "@/lib/db/projects";
+import { PortfolioVideo } from "@/components/media/PortfolioVideo";
 
-export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+/**
+ * Pages prégénérées au build. Une réalisation ajoutée ensuite depuis le
+ * back-office n'y figure pas : Next la rend alors à la demande, puis la
+ * met en cache. Rien n'est donc perdu, et `revalidatePath` dans l'action
+ * de création force le rafraîchissement immédiat.
+ */
+export async function generateStaticParams() {
+  const { video, digital } = await getPublishedProjects();
+  return [...video, ...digital].map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
@@ -17,7 +26,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getPublishedProjectBySlug(slug);
   if (!project) return {};
 
   return {
@@ -48,7 +57,7 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = getProjectBySlug(slug);
+  const project = await getPublishedProjectBySlug(slug);
 
   if (!project) {
     notFound();
@@ -96,7 +105,13 @@ export default async function ProjectDetailPage({
         )}
       </PageHero>
 
-      {project.coverImage && (
+      {/* La vidéo prime sur l'image fixe : c'est le livrable que le
+          prospect vient juger. L'image de couverture sert alors d'affiche. */}
+      {project.videoUrl ? (
+        <Section tone="light" className="pt-16 pb-0 sm:pt-20">
+          <PortfolioVideo project={project} />
+        </Section>
+      ) : project.coverImage ? (
         <Section tone="light" className="pt-16 pb-0 sm:pt-20">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-light-gray sm:aspect-[16/9]">
             <Image
@@ -105,11 +120,12 @@ export default async function ProjectDetailPage({
               fill
               sizes="(min-width: 1024px) 1024px, 100vw"
               className="object-cover object-top"
-              priority
+              loading="eager"
+              fetchPriority="high"
             />
           </div>
         </Section>
-      )}
+      ) : null}
 
       {project.problem && (
         <Section tone="light">
@@ -170,9 +186,9 @@ export default async function ProjectDetailPage({
         </Section>
       )}
 
-      {project.technologies.length > 0 && (
+      {project.technologies && project.technologies.length > 0 && (
         <Section tone="neutral">
-          <h2 className="text-2xl font-bold text-navy sm:text-3xl">Technologies</h2>
+          <h2 className="text-2xl font-bold text-navy sm:text-3xl">Moyens techniques</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <li

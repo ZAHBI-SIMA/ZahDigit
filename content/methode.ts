@@ -5,41 +5,63 @@ export type MethodStep = {
   deliverable: string;
 };
 
+/** Étapes de production, du brief à la livraison */
 export const methodSteps: MethodStep[] = [
   {
     number: "01",
-    title: "Discovery",
-    items: ["Objectifs business", "Utilisateurs", "Besoins", "Contraintes", "Fonctionnalités"],
-    deliverable: "Cadrage fonctionnel",
+    title: "Brief & objectif",
+    items: [
+      "Produit ou service à promouvoir",
+      "Audience visée",
+      "Plateformes de diffusion",
+      "Action attendue du spectateur",
+      "Formule et délais",
+    ],
+    deliverable: "Cadrage validé",
   },
   {
     number: "02",
-    title: "UX/UI Design",
-    items: ["Wireframes", "Parcours utilisateurs", "Architecture", "Design system", "Maquettes"],
-    deliverable: "Prototype UI/UX",
+    title: "Angles & scripts",
+    items: [
+      "Recherche d'angles publicitaires",
+      "Écriture des accroches",
+      "Scripts orientés conversion",
+      "Choix du ton et du rythme",
+    ],
+    deliverable: "Scripts validés",
   },
   {
     number: "03",
-    title: "Développement",
-    items: ["Frontend", "Backend", "API", "Base de données", "Authentification", "Intégrations"],
-    deliverable: "Produit fonctionnel",
+    title: "Création des scènes",
+    items: [
+      "Direction artistique",
+      "Génération et sélection des visuels",
+      "Cohérence de marque",
+      "Déclinaison des variantes",
+    ],
+    deliverable: "Scènes approuvées",
   },
   {
     number: "04",
-    title: "Tests",
-    items: ["Fonctionnels", "Responsive", "Performance", "Sécurité", "Compatibilité"],
-    deliverable: "Version validée",
+    title: "Montage & voix",
+    items: [
+      "Montage rythmé",
+      "Voix off",
+      "Sous-titres",
+      "Habillage graphique",
+      "Musique et effets sonores",
+    ],
+    deliverable: "Première version",
   },
   {
     number: "05",
-    title: "Déploiement",
-    items: ["Hébergement", "Domaine", "SSL", "Configuration", "Monitoring"],
-    deliverable: "Solution en production",
-  },
-  {
-    number: "06",
-    title: "Évolution",
-    items: ["Maintenance", "Corrections", "Optimisation", "Nouvelles fonctionnalités", "Support technique"],
-    deliverable: "Accompagnement continu",
+    title: "Corrections & livraison",
+    items: [
+      "Série de corrections incluse",
+      "Déclinaisons 9:16, 1:1 et 16:9",
+      "Export aux normes des plateformes",
+      "Fichiers prêts à publier",
+    ],
+    deliverable: "Vidéos livrées",
   },
 ];

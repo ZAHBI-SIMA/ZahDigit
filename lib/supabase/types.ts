@@ -16,6 +16,15 @@ export type LeadRow = {
   utm_content: string | null;
   utm_term: string | null;
   status: string;
+  /** Note interne du back-office. Jamais visible du public. */
+  admin_note: string | null;
+};
+
+/** Magasin clé/valeur des réglages modifiables depuis /admin/reglages. */
+export type AppSettingRow = {
+  key: string;
+  value: string;
+  updated_at: string;
 };
 
 export type Database = {
@@ -23,12 +32,19 @@ export type Database = {
     Tables: {
       leads: {
         Row: LeadRow;
-        Insert: Omit<LeadRow, "id" | "created_at" | "status"> & {
+        Insert: Omit<LeadRow, "id" | "created_at" | "status" | "admin_note"> & {
           id?: number;
           created_at?: string;
           status?: string;
+          admin_note?: string | null;
         };
         Update: Partial<LeadRow>;
+        Relationships: [];
+      };
+      app_settings: {
+        Row: AppSettingRow;
+        Insert: { key: string; value: string; updated_at?: string };
+        Update: Partial<AppSettingRow>;
         Relationships: [];
       };
     };

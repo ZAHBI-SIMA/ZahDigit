@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WhyUsSection } from "@/components/sections/WhyUsSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { PricingSection } from "@/components/sections/PricingSection";
 import { MethodSection } from "@/components/sections/MethodSection";
 import { DifferentiationSection } from "@/components/sections/DifferentiationSection";
 import { InsuranceCtaSection } from "@/components/sections/InsuranceCtaSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <ServicesSection />
       <WhyUsSection />
       <ProjectsSection />
+      <PricingSection />
       <MethodSection />
       <InsuranceCtaSection />
       <DifferentiationSection />

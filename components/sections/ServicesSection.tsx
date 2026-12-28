@@ -1,28 +1,26 @@
 import { Section } from "@/components/layout/Section";
 import { ServiceCard } from "@/components/cards/ServiceCard";
-import { services } from "@/content/services";
-
-const homepageSlugs = [
-  "sites-web",
-  "applications-web",
-  "applications-mobiles",
-  "solutions-sur-mesure",
-];
+import { primaryServices } from "@/content/services";
 
 export function ServicesSection() {
-  const homepageServices = services.filter((service) =>
-    homepageSlugs.includes(service.slug)
-  );
-
   return (
     <Section tone="light">
-      <div className="mx-auto max-w-2xl text-center">
-        <h2 className="text-3xl font-bold text-navy sm:text-4xl">
-          Des solutions digitales pensées pour votre croissance.
+      <div className="max-w-2xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
+          Nos prestations
+        </p>
+        <h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">
+          Chaque objectif a son format.
         </h2>
+        <p className="mt-4 text-base leading-relaxed text-gray">
+          Lancer un produit, occuper les réseaux ou installer votre image ne
+          demandent ni le même message, ni le même format. Nous produisons la
+          vidéo adaptée à ce que vous cherchez à obtenir.
+        </p>
       </div>
-      <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {homepageServices.map((service) => (
+
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {primaryServices.map((service) => (
           <ServiceCard key={service.slug} service={service} />
         ))}
       </div>

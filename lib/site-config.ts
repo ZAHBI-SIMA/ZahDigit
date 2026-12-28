@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "ZahDigit",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.zahdigit.com",
   description:
-    "Nous concevons des sites web, applications web et mobiles modernes, performants et adaptés aux objectifs de votre entreprise.",
+    "Agence de production vidéo en Côte d'Ivoire : publicités, contenus UGC et vidéos de marque conçus pour vos campagnes, du script à la livraison multi-formats.",
   locale: "fr_FR",
   email: "contact@zahdigit.com",
   /** Affiché tel quel sur le site */
@@ -13,13 +13,14 @@ export const siteConfig = {
   simAssurancesUrl: "https://mysimassurances.com/",
   ogImage: "/og-image.jpg",
   keywords: [
-    "agence digitale",
-    "agence web",
-    "création site web",
-    "développement application mobile",
-    "développement application web",
-    "agence digitale Abidjan",
-    "agence web Côte d'Ivoire",
-    "UI/UX design",
+    "production vidéo Abidjan",
+    "agence vidéo Côte d'Ivoire",
+    "vidéo publicitaire Abidjan",
+    "UGC Côte d'Ivoire",
+    "créateur UGC Abidjan",
+    "spot publicitaire Côte d'Ivoire",
+    "film de marque Abidjan",
+    "vidéo réseaux sociaux Abidjan",
+    "motion design Côte d'Ivoire",
   ],
 } as const;

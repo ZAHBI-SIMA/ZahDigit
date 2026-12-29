@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { videoJsonLd, filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -67,6 +69,16 @@ export default async function ProjectDetailPage({
 
   return (
     <>
+      {/* videoJsonLd rend null quand la vignette ou la vidéo manque :
+          Google ignore un VideoObject incomplet. */}
+      <JsonLd data={videoJsonLd(project)} />
+      <JsonLd
+        data={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Réalisations", chemin: "/realisations" },
+          { nom: project.name, chemin: `/realisations/${project.slug}` },
+        ])}
+      />
       <PageHero
         eyebrow={project.category}
         title={project.name}

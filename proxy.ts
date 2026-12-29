@@ -23,8 +23,59 @@ import type { NextRequest } from "next/server";
  */
 const SESSION_COOKIE = "zd_admin_session";
 
+/**
+ * Pages qui possèdent une version Markdown (voir lib/agent/page-markdown).
+ * Liste explicite plutôt qu'un filtre large : le proxy ne s'exécute que
+ * là où il a quelque chose à faire.
+ */
+const PAGES_NEGOCIABLES = new Set([
+  "/",
+  "/services",
+  "/realisations",
+  "/tarifs",
+  "/a-propos",
+  "/contact",
+]);
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Négociation de contenu : un agent qui demande explicitement du
+  // Markdown reçoit la version Markdown. Les navigateurs n'envoient
+  // jamais ce type dans Accept, le test est donc sans effet sur eux.
+  if (PAGES_NEGOCIABLES.has(pathname)) {
+    const accept = request.headers.get("accept") ?? "";
+    const versionMarkdown = `/md${pathname === "/" ? "" : pathname}`;
+
+    if (accept.includes("text/markdown")) {
+      const url = request.nextUrl.clone();
+      url.pathname = versionMarkdown;
+      const reponse = NextResponse.rewrite(url);
+      reponse.headers.set("Vary", "Accept");
+      // Next impose son propre `Vary` sur les réponses HTML, où `Accept`
+      // n'apparaît donc pas : un CDN pourrait servir ce Markdown à un
+      // navigateur venu ensuite sur la même URL. On retire simplement
+      // cette réponse des caches partagés. Le trafic agent est faible,
+      // et la voie fiable reste l'adresse /md annoncée par l'en-tête
+      // Link, qui ne souffre d'aucune ambiguïté.
+      reponse.headers.set("Cache-Control", "private, no-store");
+      return reponse;
+    }
+
+    // Annonce les ressources destinées aux agents (RFC 8288). Un agent
+    // qui ne lit que les en-têtes apprend ainsi qu'une version Markdown
+    // existe, sans avoir à télécharger le HTML pour la deviner.
+    const reponse = NextResponse.next();
+    reponse.headers.set(
+      "Link",
+      [
+        `<${versionMarkdown}>; rel="alternate"; type="text/markdown"`,
+        '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"',
+      ].join(", "),
+    );
+    reponse.headers.set("Vary", "Accept");
+    return reponse;
+  }
 
   // La page de connexion doit évidemment rester joignable sans session.
   if (pathname === "/admin/login") {
@@ -42,5 +93,14 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: "/admin/:path*",
+  matcher: [
+    "/admin/:path*",
+    // Pages publiques négociables en Markdown
+    "/",
+    "/services",
+    "/realisations",
+    "/tarifs",
+    "/a-propos",
+    "/contact",
+  ],
 };

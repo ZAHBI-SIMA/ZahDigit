@@ -1,6 +1,8 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { siteConfig } from "@/lib/site-config";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { WebMcpTools } from "@/components/agent/WebMcpTools";
+import { organisationJsonLd, siteJsonLd } from "@/lib/seo/json-ld";
 
 /**
  * Mise en page du site public.
@@ -11,29 +13,14 @@ import { siteConfig } from "@/lib/site-config";
  * l'en-tête ni le pied de page commerciaux.
  */
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}/logo_zahdigit_trimmed.png`,
-  description: siteConfig.description,
-  email: siteConfig.email,
-  telephone: siteConfig.phoneHref,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Abidjan",
-    addressCountry: "CI",
-  },
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "sales",
-    email: siteConfig.email,
-    telephone: siteConfig.phoneHref,
-    availableLanguage: ["fr"],
-  },
-};
-
+/**
+ * Profils externes de l'agence, pour `sameAs`.
+ *
+ * Laisser ce tableau vide tant que les comptes ne sont pas confirmés :
+ * un lien vers un profil inexistant dessert la vérification d'identité
+ * qu'il est censé permettre.
+ */
+const profilsExternes: string[] = [];
 
 export default function SiteLayout({
   children,
@@ -42,10 +29,9 @@ export default function SiteLayout({
 }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-      />
+      <JsonLd data={organisationJsonLd(profilsExternes)} />
+      <JsonLd data={siteJsonLd()} />
+      <WebMcpTools />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { serviceJsonLd, filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/sections/PageHero";
@@ -43,6 +45,14 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd
+        data={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Services", chemin: "/services" },
+          { nom: service.name, chemin: `/services/${service.slug}` },
+        ])}
+      />
       <PageHero
         eyebrow="Service"
         title={service.name}

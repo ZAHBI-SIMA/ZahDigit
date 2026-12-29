@@ -77,3 +77,17 @@ export const pricingAddOn = {
 export function formatPrice(price: number) {
   return `${price.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ")} FCFA`;
 }
+
+/**
+ * Nom du forfait correspondant à un slug d'URL, ou `null` si le slug est
+ * inconnu.
+ *
+ * Sert à pré-remplir le formulaire quand le prospect arrive depuis un
+ * bouton « Choisir … » (`/contact?forfait=growth`). Le slug transite par
+ * l'URL, donc sa valeur vient du visiteur : elle est vérifiée contre la
+ * liste réelle des forfaits plutôt que recopiée dans le champ.
+ */
+export function planNameFromSlug(slug: string | null): string | null {
+  if (!slug) return null;
+  return pricingPlans.find((plan) => plan.slug === slug)?.name ?? null;
+}

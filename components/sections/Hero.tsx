@@ -33,12 +33,6 @@ export function Hero() {
         decoding="async"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover"
       />
-      {/* Voile dégradé : garantit le contraste du texte à gauche tout en
-          laissant respirer la lumière de l'image à droite. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/75"
-      />
       {/* Halo orange : point chaud unique, évite l'aplat navy monotone */}
       <div
         aria-hidden="true"
@@ -78,10 +72,14 @@ export function Hero() {
             </Button>
           </div>
 
-          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
+          {/* Ombre portée plutôt qu'un voile : cette bande se termine sur
+              l'écran allumé de la photo, où le texte blanc tombait à
+              2,08:1 (seuil WCAG : 4,5:1). Le halo sombre rend les lettres
+              lisibles sans assombrir l'image. */}
+          <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8 [text-shadow:0_1px_4px_rgba(16,24,36,0.95)]">
             {heroStats.map((stat) => (
               <div key={stat.label}>
-                <dt className="text-[0.7rem] font-semibold uppercase tracking-wider text-white/40">
+                <dt className="text-[0.7rem] font-semibold uppercase tracking-wider text-white/70">
                   {stat.label}
                 </dt>
                 <dd className="mt-1.5 text-sm font-medium text-white">

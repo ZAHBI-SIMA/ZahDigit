@@ -1,3 +1,5 @@
+import { pricingPlans } from "./offres";
+
 /**
  * Prestations proposées dans le formulaire.
  *
@@ -17,17 +19,33 @@ export const projectTypes = [
 ] as const;
 
 /**
- * Tranches calées sur les tarifs annoncés ailleurs sur le site
- * (35 000 FCFA d'entrée dans le hero, 180 000 FCFA en FAQ).
+ * Forfaits proposés dans le formulaire, repris de la page Tarifs.
  *
- * Des tranches démarrant plus haut feraient croire au visiteur qu'il
- * s'est trompé d'agence, ou que le tarif affiché était un appât.
+ * `z.enum` exige un tuple littéral, cette liste est donc écrite à la
+ * main plutôt que dérivée de `pricingPlans`. Le contrôle plus bas
+ * signale bruyamment toute divergence pendant le développement.
+ *
+ * La dernière entrée existe parce qu'un prospect qui hésite encore ne
+ * doit pas être bloqué par un champ obligatoire : le faire choisir au
+ * hasard fausserait la demande, l'empêcher de l'envoyer la perdrait.
  */
-export const budgetRanges = [
-  "Moins de 100 000 FCFA",
-  "100 000 – 250 000 FCFA",
-  "250 000 – 500 000 FCFA",
-  "500 000 – 1 000 000 FCFA",
-  "Plus de 1 000 000 FCFA",
-  "À définir",
+export const planOptions = [
+  "Starter",
+  "Growth",
+  "Premium",
+  "Je ne sais pas encore",
 ] as const;
+
+if (process.env.NODE_ENV !== "production") {
+  const noms: readonly string[] = planOptions;
+  const absents = pricingPlans
+    .map((plan) => plan.name)
+    .filter((nom) => !noms.includes(nom));
+  if (absents.length > 0) {
+    console.error(
+      "[contact-options] Forfaits absents de planOptions :",
+      absents.join(", "),
+      "— le formulaire ne les proposera pas.",
+    );
+  }
+}

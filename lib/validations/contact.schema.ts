@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { projectTypes, budgetRanges } from "@/content/contact-options";
+import { projectTypes, planOptions } from "@/content/contact-options";
 
 export const contactSchema = z.object({
   fullName: z.string().trim().min(2, "Indiquez votre nom complet."),
@@ -9,8 +9,12 @@ export const contactSchema = z.object({
   projectType: z.enum(projectTypes, {
     message: "Sélectionnez un type de projet.",
   }),
-  budget: z.enum(budgetRanges, {
-    message: "Sélectionnez une fourchette de budget.",
+  // La clé reste `budget` (colonne `budget_range` en base) : le champ a
+  // changé de libellé et de valeurs, pas de rôle. Renommer la colonne
+  // imposerait une migration et casserait l'export des demandes déjà
+  // enregistrées.
+  budget: z.enum(planOptions, {
+    message: "Sélectionnez un forfait.",
   }),
   timeline: z.string().trim().optional(),
   description: z

@@ -117,7 +117,9 @@ export function PricingSection({
               </ul>
 
               <Button
-                href="/contact"
+                // Le forfait voyage dans l'URL : le formulaire le
+                // pré-sélectionne, le prospect n'a pas à le retrouver.
+                href={`/contact?forfait=${plan.slug}`}
                 size="md"
                 variant={featured ? "primary" : "secondary"}
                 className="mt-7 w-full"

@@ -19,7 +19,7 @@ const COLUMNS = [
   "email",
   "telephone",
   "prestation",
-  "budget",
+  "forfait",
   "delai",
   "statut",
   "note_interne",

@@ -31,7 +31,7 @@ export default async function ProtectedLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-white/10 bg-navy/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-3 px-5 py-4 sm:px-8 lg:px-12">
           <Link href="/admin" className="font-bold tracking-tight text-white">
             Zah<span className="text-orange">Digit</span>
             <span className="ml-2 text-xs font-medium uppercase tracking-wider text-white/40">
@@ -67,7 +67,7 @@ export default async function ProtectedLayout({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 lg:px-12">
         {children}
       </main>
     </div>

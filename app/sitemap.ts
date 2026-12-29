@@ -1,11 +1,23 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/content/services";
-import { projects } from "@/content/realisations";
+import { getPublishedProjects } from "@/lib/db/projects";
 
+/**
+ * Plan du site.
+ *
+ * Il lit les réalisations par getPublishedProjects, et non le seul
+ * fichier content/realisations.ts : une réalisation publiée depuis
+ * l'admin existe en base, et le sitemap l'ignorait jusqu'ici. Une page
+ * absente du plan n'est pas invisible pour autant, mais elle attend que
+ * le moteur la découvre par un lien — ce qui prend bien plus longtemps.
+ *
+ * La fonction retombe sur le fichier quand la base est hors de portée,
+ * donc le plan reste complet même sans Supabase.
+ */
 const staticRoutes = [
   "",
-  "/services",
+  "/faq",
   "/realisations",
   "/tarifs",
   "/a-propos",
@@ -14,15 +26,27 @@ const staticRoutes = [
   "/politique-confidentialite",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const serviceRoutes = services.map((service) => `/services/${service.slug}`);
-  const projectRoutes = projects.map((project) => `/realisations/${project.slug}`);
-  const routes = [...staticRoutes, ...serviceRoutes, ...projectRoutes];
+/** Les pages légales n'ont pas à concurrencer les pages commerciales. */
+const prioriteBasse = new Set(["/mentions-legales", "/politique-confidentialite"]);
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { video, digital } = await getPublishedProjects();
+
+  const serviceRoutes = services.map((s) => `/services/${s.slug}`);
+  const projectRoutes = [...video, ...digital].map(
+    (p) => `/realisations/${p.slug}`,
+  );
+
+  // Un doublon dans le plan n'est pas une erreur pour un moteur, mais il
+  // signale un plan construit sans regarder ce qu'il contient.
+  const routes = Array.from(
+    new Set([...staticRoutes, ...serviceRoutes, ...projectRoutes]),
+  );
 
   return routes.map((route) => ({
     url: `${siteConfig.url}${route}`,
     lastModified: new Date(),
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : 0.7,
+    priority: route === "" ? 1 : prioriteBasse.has(route) ? 0.3 : 0.7,
   }));
 }

@@ -30,7 +30,7 @@ const SESSION_COOKIE = "zd_admin_session";
  */
 const PAGES_NEGOCIABLES = new Set([
   "/",
-  "/services",
+  "/faq",
   "/realisations",
   "/tarifs",
   "/a-propos",
@@ -97,7 +97,7 @@ export const config = {
     "/admin/:path*",
     // Pages publiques négociables en Markdown
     "/",
-    "/services",
+    "/faq",
     "/realisations",
     "/tarifs",
     "/a-propos",

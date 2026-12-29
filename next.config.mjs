@@ -11,6 +11,17 @@ const nextConfig = {
         destination: "/tarifs",
         permanent: true,
       },
+      {
+        // La page liste /services est devenue la section « Nos
+        // prestations » de l'accueil. On ne redirige pas vers /faq :
+        // des questions ne répondent pas à une recherche de
+        // prestations. Les cinq fiches /services/<slug> sont intactes,
+        // et cette règle ne les touche pas — elle ne vise que
+        // l'adresse exacte.
+        source: "/services",
+        destination: "/#prestations",
+        permanent: true,
+      },
     ];
   },
 

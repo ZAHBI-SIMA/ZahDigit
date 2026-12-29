@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { LegalArticle, LegalSection } from "@/components/layout/LegalArticle";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Mentions légales",
-  description: "Mentions légales du site ZahDigit.",
-  alternates: { canonical: "/mentions-legales" },
-};
+export const metadata: Metadata = metadonneesPage({
+  titre: "Mentions légales",
+  description:
+    "Mentions légales de ZahDigit, agence de production vidéo à Abidjan : éditeur du site, hébergement, propriété intellectuelle et coordonnées de contact.",
+  chemin: "/mentions-legales",
+});
 
 export default function MentionsLegalesPage() {
   return (

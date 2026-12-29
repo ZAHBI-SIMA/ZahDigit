@@ -4,7 +4,9 @@ import { primaryServices } from "@/content/services";
 
 export function ServicesSection() {
   return (
-    <Section tone="light">
+    // L'ancre remplace l'ancienne page /services : les liens « voir nos
+    // prestations » mènent ici, et /services y est redirigé.
+    <Section id="prestations" tone="light">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
           Nos prestations

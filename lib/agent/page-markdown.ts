@@ -134,8 +134,14 @@ export async function pageMarkdown(chemin: string): Promise<string | null> {
     ].join("\n");
   }
 
-  if (c === "/services") {
-    return [...entete("Prestations", "/services"), ...blocPrestations(), ...blocContact()].join("\n");
+  if (c === "/faq") {
+    return [
+      ...entete("Questions fréquentes", "/faq"),
+      "## Questions fréquentes",
+      "",
+      ...faqItems.flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
+      ...blocContact(),
+    ].join("\n");
   }
 
   if (c === "/realisations") {

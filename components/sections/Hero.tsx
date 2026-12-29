@@ -90,10 +90,21 @@ export function Hero() {
           </dl>
         </div>
 
-        {/* Vitrine : deux productions réelles, dans deux formats distincts.
-            Alignées par le bas, la verticale dépasse en haut : la différence
-            de format se lit d'un coup d'œil, sans légende à lire. */}
+        {/* Vitrine : trois productions réelles, dans les trois formats que
+            la bande de statistiques annonce — 9:16, 1:1, 16:9. Le paysage
+            occupe la pleine largeur au-dessus ; dessous, les deux autres
+            alignées par le bas, la verticale dépassant en haut. La
+            différence de format se lit d'un coup d'œil, sans légende. */}
         <div className="relative mx-auto w-full max-w-[21rem] sm:max-w-[24rem] lg:mr-0">
+          <div className="mb-3 sm:mb-4">
+            <HeroVideo
+              src="/videos/hero-paysage.mp4"
+              poster="/videos/hero-paysage-poster.jpg"
+              badge="Pub · 16:9"
+              ratio="16/9"
+              label="Exemple de publicité parfum réalisée par ZahDigit, format paysage"
+            />
+          </div>
           <div className="grid grid-cols-2 items-end gap-3 sm:gap-4">
             <HeroVideo
               src="/videos/hero-ugc.mp4"

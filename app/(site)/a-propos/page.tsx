@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
@@ -64,6 +66,12 @@ const pillars = [
 export default function AProposPage() {
   return (
     <>
+      <JsonLd
+        data={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "À propos", chemin: "/a-propos" },
+        ])}
+      />
       <PageHero
         eyebrow="À propos"
         title="Des vidéos conçues pour vendre, pas pour décorer."

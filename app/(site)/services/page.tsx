@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { catalogueServicesJsonLd, filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
@@ -19,6 +21,13 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={catalogueServicesJsonLd()} />
+      <JsonLd
+        data={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Services", chemin: "/services" },
+        ])}
+      />
       <PageHero
         eyebrow="Nos services"
         title="De l'idée au fichier prêt à diffuser."

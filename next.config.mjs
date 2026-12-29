@@ -17,6 +17,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // Ces pages servent du Markdown quand `Accept: text/markdown`
+        // est envoyé (voir proxy.ts). Sans `Vary: Accept`, un CDN
+        // mettrait en cache la première réponse reçue et la servirait
+        // aux suivants : du Markdown brut à un navigateur, ou du HTML
+        // complet à un agent. Next remplace l'en-tête que le proxy
+        // pose, il est donc redéclaré ici, où il s'applique en dernier.
+        source: "/:chemin(|services|realisations|tarifs|a-propos|contact)",
+        headers: [{ key: "Vary", value: "Accept" }],
+      },
+      {
         // Par défaut, Next.js envoie `s-maxage=31536000` sur les pages
         // prérendues : il part du principe que le CDN est purgé à chaque
         // déploiement (ce que fait Vercel, mais pas le CDN Hostinger).

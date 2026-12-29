@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
@@ -18,6 +20,12 @@ export default async function RealisationsPage() {
 
   return (
     <>
+      <JsonLd
+        data={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Réalisations", chemin: "/realisations" },
+        ])}
+      />
       <PageHero
         eyebrow="Réalisations"
         title="Nos dernières productions."

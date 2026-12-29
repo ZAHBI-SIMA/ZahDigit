@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
@@ -49,6 +51,12 @@ export default function TarifsPage() {
 
   return (
     <>
+      <JsonLd
+        data={filAriane([
+          { nom: "Accueil", chemin: "/" },
+          { nom: "Tarifs", chemin: "/tarifs" },
+        ])}
+      />
       <PageHero
         eyebrow="Tarifs"
         title="Le prix, avant le devis."

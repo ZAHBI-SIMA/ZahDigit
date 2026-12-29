@@ -1,3 +1,5 @@
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqJsonLd } from "@/lib/seo/json-ld";
 import { Hero } from "@/components/sections/Hero";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { WhyUsSection } from "@/components/sections/WhyUsSection";
@@ -14,6 +16,7 @@ export default async function Home() {
 
   return (
     <>
+      <JsonLd data={faqJsonLd()} />
       <Hero />
       <ServicesSection />
       <WhyUsSection />

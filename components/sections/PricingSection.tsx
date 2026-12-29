@@ -2,9 +2,19 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { pricingPlans, pricingAddOn, formatPrice } from "@/content/offres";
 
-export function PricingSection() {
+export function PricingSection({
+  /**
+   * L'en-tête introduit les formules sur la page d'accueil, où rien ne
+   * les annonce. Sur la page Tarifs, le titre de page le fait déjà :
+   * l'afficher donnerait deux en-têtes qui disent la même chose.
+   */
+  showHeading = true,
+}: {
+  showHeading?: boolean;
+} = {}) {
   return (
     <Section tone="light" id="tarifs">
+      {showHeading && (
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">
           Nos formules
@@ -18,8 +28,14 @@ export function PricingSection() {
           sous-titres.
         </p>
       </div>
+      )}
 
-      <div className="mt-12 grid items-start gap-6 lg:grid-cols-3">
+      <div
+        className={[
+          "grid items-start gap-6 lg:grid-cols-3",
+          showHeading ? "mt-12" : "",
+        ].join(" ")}
+      >
         {pricingPlans.map((plan) => {
           const featured = plan.slug === "growth";
 

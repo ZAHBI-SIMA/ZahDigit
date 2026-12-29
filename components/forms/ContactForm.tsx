@@ -4,8 +4,12 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, type ContactFormValues } from "@/lib/validations/contact.schema";
-import { projectTypes, planOptions } from "@/content/contact-options";
-import { planNameFromSlug } from "@/content/offres";
+import {
+  projectTypes,
+  planOptions,
+  planOptionLabel,
+} from "@/content/contact-options";
+import { planFromSlug } from "@/content/offres";
 import { getNow } from "@/lib/timestamp";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
@@ -47,11 +51,9 @@ export function ContactForm() {
     // Arrivée depuis un bouton « Choisir … » de la page Tarifs.
     // Le nom est résolu depuis la liste réelle des forfaits : un slug
     // inconnu ou trafiqué laisse simplement le champ vide.
-    const forfait = planNameFromSlug(params.get("forfait"));
+    const forfait = planFromSlug(params.get("forfait"));
     if (forfait) {
-      setValue("budget", forfait as ContactFormValues["budget"], {
-        shouldValidate: true,
-      });
+      setValue("budget", planOptionLabel(forfait), { shouldValidate: true });
     }
   }, [setValue]);
 

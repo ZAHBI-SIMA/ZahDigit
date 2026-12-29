@@ -13,9 +13,14 @@ export const contactSchema = z.object({
   // changé de libellé et de valeurs, pas de rôle. Renommer la colonne
   // imposerait une migration et casserait l'export des demandes déjà
   // enregistrées.
-  budget: z.enum(planOptions, {
-    message: "Sélectionnez un forfait.",
-  }),
+  // `refine` et non `z.enum` : la liste porte les montants réels des
+  // forfaits, elle est donc calculée et non littérale. z.enum n'accepte
+  // qu'un tuple littéral, ce qui obligerait à recopier les prix ici.
+  budget: z
+    .string()
+    .refine((valeur) => planOptions.includes(valeur), {
+      message: "Sélectionnez un forfait.",
+    }),
   timeline: z.string().trim().optional(),
   description: z
     .string()

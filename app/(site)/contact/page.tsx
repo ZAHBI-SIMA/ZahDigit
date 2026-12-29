@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { siteConfig } from "@/lib/site-config";
 import { MailIcon, MapPinIcon, PhoneIcon } from "@/components/ui/icons";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = metadonneesPage({
+  titre: "Contact",
   description:
-    "Parlez-nous de votre projet vidéo et obtenez un devis : publicité produit, contenu UGC, motion design. Abidjan et toute la Côte d'Ivoire.",
-  alternates: { canonical: "/contact" },
-};
+    "Décrivez votre projet vidéo : réponse sous 24 heures ouvrées avec une recommandation de format et un prix. Abidjan, Côte d'Ivoire — 07 05 92 09 96.",
+  chemin: "/contact",
+});
 
 export default function ContactPage() {
   return (

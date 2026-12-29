@@ -6,6 +6,15 @@ import { sendContactEmails } from "@/lib/email/resend";
 
 const MIN_SUBMIT_DELAY_MS = 3000;
 
+/**
+ * Le schéma borne chaque champ, mais il ne s'applique qu'après que
+ * `request.json()` a chargé le corps entier en mémoire. Un corps de
+ * plusieurs mégaoctets était donc lu avant d'être rejeté. On le refuse
+ * sur l'en-tête, avant lecture. 32 Ko laissent largement la place à une
+ * description de 5 000 caractères et à tous les autres champs.
+ */
+const TAILLE_MAX_OCTETS = 32 * 1024;
+
 function getClientIp(request: NextRequest) {
   return request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
 }
@@ -17,6 +26,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       { error: "Trop de tentatives. Merci de réessayer plus tard." },
       { status: 429 }
+    );
+  }
+
+  const taille = Number(request.headers.get("content-length") ?? 0);
+  if (taille > TAILLE_MAX_OCTETS) {
+    return NextResponse.json(
+      { error: "Demande trop volumineuse." },
+      { status: 413 },
     );
   }
 

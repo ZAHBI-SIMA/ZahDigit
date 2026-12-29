@@ -63,7 +63,7 @@ export function Hero() {
               Demander un devis →
             </Button>
             <Button
-              href="/services"
+              href="/#prestations"
               variant="secondary"
               size="lg"
               className="text-white"

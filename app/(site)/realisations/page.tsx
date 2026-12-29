@@ -1,18 +1,19 @@
 import { JsonLd } from "@/components/seo/JsonLd";
 import { filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
 import { ProjectCard } from "@/components/cards/ProjectCard";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { getPublishedProjects } from "@/lib/db/projects";
 
-export const metadata: Metadata = {
-  title: "Réalisations",
+export const metadata: Metadata = metadonneesPage({
+  titre: "Réalisations",
   description:
-    "Publicités, contenus UGC et vidéos de marque produits par ZahDigit pour des entreprises en Côte d'Ivoire.",
-  alternates: { canonical: "/realisations" },
-};
+    "Publicités, contenus UGC et vidéos de marque produits par ZahDigit à Abidjan. Formats verticaux, carrés et paysage, pour les réseaux et la télévision.",
+  chemin: "/realisations",
+});
 
 export default async function RealisationsPage() {
   const { video, digital } = await getPublishedProjects();

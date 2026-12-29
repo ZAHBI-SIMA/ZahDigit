@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/seo/JsonLd";
 import { filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
 import { PricingSection } from "@/components/sections/PricingSection";
@@ -8,12 +9,12 @@ import { MethodSection } from "@/components/sections/MethodSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { faqItems } from "@/content/faq";
 
-export const metadata: Metadata = {
-  title: "Tarifs et forfaits",
+export const metadata: Metadata = metadonneesPage({
+  titre: "Tarifs et forfaits",
   description:
-    "Trois forfaits de production vidéo à partir de 35 000 FCFA : 2, 5 ou 10 vidéos publicitaires, scripts, montage et sous-titres inclus. Tarifs annoncés d'avance.",
-  alternates: { canonical: "/tarifs" },
-};
+    "Trois forfaits de production vidéo à partir de 35 000 FCFA : 2, 5 ou 10 vidéos publicitaires, scripts, montage et sous-titres inclus. Prix annoncés d'avance.",
+  chemin: "/tarifs",
+});
 
 /**
  * Ce que toute formule comprend, et ce qui en sort.

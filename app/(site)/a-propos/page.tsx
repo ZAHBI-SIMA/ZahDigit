@@ -1,18 +1,19 @@
 import { JsonLd } from "@/components/seo/JsonLd";
 import { filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
 import { ServiceCard } from "@/components/cards/ServiceCard";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { services } from "@/content/services";
 
-export const metadata: Metadata = {
-  title: "À propos",
+export const metadata: Metadata = metadonneesPage({
+  titre: "À propos",
   description:
-    "Agence de production de publicités et de contenus UGC en Côte d'Ivoire. Notre mission, notre façon de travailler et les engagements que nous tenons sur chaque tournage.",
-  alternates: { canonical: "/a-propos" },
-};
+    "Studio de production vidéo basé à Abidjan. Notre façon de travailler, nos formats de prédilection et les marques ivoiriennes que nous accompagnons.",
+  chemin: "/a-propos",
+});
 
 /**
  * Engagements tenables, volontairement sans chiffre.

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import { PageHero } from "@/components/sections/PageHero";
 import { LegalArticle, LegalSection } from "@/components/layout/LegalArticle";
 import { siteConfig } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Politique de confidentialité",
-  description: "Politique de confidentialité et de protection des données du site ZahDigit.",
-  alternates: { canonical: "/politique-confidentialite" },
-};
+export const metadata: Metadata = metadonneesPage({
+  titre: "Politique de confidentialité",
+  description:
+    "Comment ZahDigit collecte, utilise et protège les données transmises par le formulaire de contact : finalités, durée de conservation et droits d'accès.",
+  chemin: "/politique-confidentialite",
+});
 
 export default function PolitiqueConfidentialitePage() {
   return (

@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/seo/JsonLd";
 import { videoJsonLd, filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/sections/PageHero";
@@ -31,18 +32,15 @@ export async function generateMetadata({
   const project = await getPublishedProjectBySlug(slug);
   if (!project) return {};
 
-  return {
-    title: project.name,
+  // La vignette du projet fait un bien meilleur visuel de partage que
+  // le logo du site ; metadonneesPage retombe sur ce dernier si elle
+  // manque, plutôt que de laisser le champ vide.
+  return metadonneesPage({
+    titre: project.name,
     description: project.description,
-    alternates: { canonical: `/realisations/${project.slug}` },
-    openGraph: {
-      title: project.name,
-      description: project.description,
-      images: project.coverImage
-        ? [{ url: project.coverImage, width: 1200, height: 900, alt: project.name }]
-        : undefined,
-    },
-  };
+    chemin: `/realisations/${project.slug}`,
+    image: project.coverImage ?? undefined,
+  });
 }
 
 const metaFields: { key: keyof typeof projects[number]; label: string }[] = [

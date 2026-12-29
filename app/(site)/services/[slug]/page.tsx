@@ -1,6 +1,7 @@
 import { JsonLd } from "@/components/seo/JsonLd";
 import { serviceJsonLd, filAriane } from "@/lib/seo/json-ld";
 import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/layout/Section";
@@ -23,12 +24,14 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return {};
 
-  return {
-    title: service.name,
+  // metadonneesPage ajoute l'URL absolue et le visuel de partage, que
+  // l'ancien openGraph omettait : sans image, un lien partagé s'affiche
+  // en vignette grise.
+  return metadonneesPage({
+    titre: service.name,
     description: service.description,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: service.name, description: service.description },
-  };
+    chemin: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({

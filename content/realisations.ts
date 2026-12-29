@@ -80,7 +80,7 @@ export const digitalProjects: Project[] = [
     category: "EdTech / Web App",
     aspect: "16:9",
     description:
-      "Plateforme digitale destinée à faciliter la gestion et la communication dans l'environnement scolaire.",
+      "Plateforme digitale conçue pour les établissements scolaires ivoiriens : gestion des classes, suivi des élèves et communication entre enseignants et familles.",
     coverImage: "/MyClassLink.png",
     liveUrl: "https://myclasslink.cloud/",
     secondary: true,

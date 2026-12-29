@@ -1,5 +1,19 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        // La page Méthode a été remplacée par la page Tarifs. Sans cette
+        // règle, tout lien déjà partagé vers /methode tomberait en 404.
+        // `permanent` émet un 308 : les moteurs transfèrent l'historique
+        // de l'ancienne adresse vers la nouvelle.
+        source: "/methode",
+        destination: "/tarifs",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

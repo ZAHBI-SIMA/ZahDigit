@@ -50,7 +50,7 @@ export async function sendContactEmails(lead: ContactFormValues) {
         `Email : ${lead.email}`,
         lead.phone ? `Téléphone : ${lead.phone}` : null,
         `Type de projet : ${lead.projectType}`,
-        `Budget : ${lead.budget}`,
+        `Forfait : ${lead.budget}`,
         lead.timeline ? `Délai souhaité : ${lead.timeline}` : null,
         `Description : ${lead.description}`,
         lead.utmSource ? `UTM source : ${lead.utmSource}` : null,

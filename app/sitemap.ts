@@ -7,7 +7,7 @@ const staticRoutes = [
   "",
   "/services",
   "/realisations",
-  "/methode",
+  "/tarifs",
   "/a-propos",
   "/contact",
   "/mentions-legales",

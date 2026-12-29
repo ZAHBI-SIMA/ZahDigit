@@ -1,3 +1,5 @@
+import { formatPrice, pricingPlans, type PricingPlan } from "./offres";
+
 /**
  * Prestations proposées dans le formulaire.
  *
@@ -16,18 +18,27 @@ export const projectTypes = [
   "Autre",
 ] as const;
 
+/** Libellé d'un forfait dans le formulaire : « 35 000 FCFA — Starter ». */
+export function planOptionLabel(plan: PricingPlan): string {
+  return `${formatPrice(plan.price)} — ${plan.name}`;
+}
+
+/** Proposé à qui n'a pas encore arrêté son choix. */
+export const PLAN_INDECIS = "Je ne sais pas encore";
+
 /**
- * Tranches calées sur les tarifs annoncés ailleurs sur le site
- * (35 000 FCFA d'entrée dans le hero, 180 000 FCFA en FAQ).
+ * Forfaits proposés dans le formulaire, montant en tête.
  *
- * Des tranches démarrant plus haut feraient croire au visiteur qu'il
- * s'est trompé d'agence, ou que le tarif affiché était un appât.
+ * Dérivés de `pricingPlans` : les montants affichés ici ne peuvent pas
+ * diverger de ceux de la page Tarifs. C'est pourquoi le schéma valide ce
+ * champ par `refine` et non par `z.enum`, qui exigerait une liste écrite
+ * à la main — donc à maintenir en double.
+ *
+ * La dernière entrée existe parce qu'un prospect qui hésite encore ne
+ * doit pas être bloqué par un champ obligatoire : le faire choisir au
+ * hasard fausserait la demande, l'empêcher de l'envoyer la perdrait.
  */
-export const budgetRanges = [
-  "Moins de 100 000 FCFA",
-  "100 000 – 250 000 FCFA",
-  "250 000 – 500 000 FCFA",
-  "500 000 – 1 000 000 FCFA",
-  "Plus de 1 000 000 FCFA",
-  "À définir",
-] as const;
+export const planOptions: string[] = [
+  ...pricingPlans.map(planOptionLabel),
+  PLAN_INDECIS,
+];

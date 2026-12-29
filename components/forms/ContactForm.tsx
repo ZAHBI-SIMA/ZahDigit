@@ -4,7 +4,12 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema, type ContactFormValues } from "@/lib/validations/contact.schema";
-import { projectTypes, budgetRanges } from "@/content/contact-options";
+import {
+  projectTypes,
+  planOptions,
+  planOptionLabel,
+} from "@/content/contact-options";
+import { planFromSlug } from "@/content/offres";
 import { getNow } from "@/lib/timestamp";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
@@ -42,6 +47,14 @@ export function ContactForm() {
       const value = params.get(key);
       if (value) setValue(fieldMap[key], value);
     });
+
+    // Arrivée depuis un bouton « Choisir … » de la page Tarifs.
+    // Le nom est résolu depuis la liste réelle des forfaits : un slug
+    // inconnu ou trafiqué laisse simplement le champ vide.
+    const forfait = planFromSlug(params.get("forfait"));
+    if (forfait) {
+      setValue("budget", planOptionLabel(forfait), { shouldValidate: true });
+    }
   }, [setValue]);
 
   const onSubmit = async (values: ContactFormValues) => {
@@ -115,11 +128,11 @@ export function ContactForm() {
             {...register("projectType")}
           />
         </Field>
-        <Field label="Budget estimatif" htmlFor="budget" error={errors.budget?.message}>
+        <Field label="Forfait choisi" htmlFor="budget" error={errors.budget?.message}>
           <Select
             id="budget"
-            placeholder="Sélectionnez une fourchette"
-            options={budgetRanges}
+            placeholder="Sélectionnez un forfait"
+            options={planOptions}
             {...register("budget")}
           />
         </Field>

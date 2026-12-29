@@ -34,7 +34,7 @@ export default function PolitiqueConfidentialitePage() {
           <p>
             Lorsque vous soumettez le formulaire de contact, nous collectons :
             nom et prénom, entreprise, email professionnel, téléphone, type de
-            projet, budget estimatif, délai souhaité, description du projet, et
+            projet, forfait choisi, délai souhaité, description du projet, et
             votre consentement explicite au traitement de ces données.
           </p>
           <p>

@@ -100,7 +100,7 @@ export function LeadCard({ lead }: { lead: AdminLead }) {
         </div>
         <div>
           <dt className="text-xs uppercase tracking-wider text-white/40">
-            Budget · Délai
+            Forfait · Délai
           </dt>
           <dd className="text-white/80">
             {lead.budgetRange}

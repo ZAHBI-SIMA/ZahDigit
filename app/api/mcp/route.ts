@@ -1,5 +1,6 @@
 import { outilsLecture, trouverOutil } from "@/lib/agent/outils";
 import { siteConfig } from "@/lib/site-config";
+import { isRateLimited, adresseAppelant } from "@/lib/rate-limit";
 
 /**
  * Serveur MCP minimal, en JSON-RPC 2.0 sur HTTP.
@@ -17,6 +18,18 @@ import { siteConfig } from "@/lib/site-config";
  * Volontairement sans SDK : le protocole tient en trois méthodes, et
  * une dépendance de plus devrait être suivie et mise à jour.
  */
+
+/**
+ * Un agent légitime enchaîne quelques appels : initialize, tools/list,
+ * puis un ou deux tools/call. Soixante par minute laisse une marge
+ * confortable et coupe court au martèlement. L'endpoint ne lit que des
+ * données déjà publiques, mais chaque appel consomme du temps serveur.
+ */
+const APPELS_MAX = 60;
+const FENETRE_MS = 60_000;
+
+/** Un appel JSON-RPC légitime tient en quelques centaines d'octets. */
+const TAILLE_MAX_OCTETS = 64 * 1024;
 
 const VERSION_PROTOCOLE = "2025-06-18";
 const VERSION_SERVEUR = "1.0.0";
@@ -68,6 +81,26 @@ export async function GET() {
 }
 
 export async function POST(requete: Request) {
+  if (isRateLimited(`mcp:${adresseAppelant(requete)}`, APPELS_MAX, FENETRE_MS)) {
+    return Response.json(
+      { jsonrpc: "2.0", id: null, error: { code: -32029, message: "Trop d'appels. Réessayez dans une minute." } },
+      { status: 429, headers: { ...CORS, "Retry-After": "60" } },
+    );
+  }
+
+  // Refus avant lecture : inutile de charger un corps démesuré en
+  // mémoire pour constater ensuite qu'il est invalide.
+  const taille = Number(requete.headers.get("content-length") ?? 0);
+  if (taille > TAILLE_MAX_OCTETS) {
+    // JSON-RPC veut l'erreur dans le corps avec un 200, mais un corps
+    // trop gros se refuse au niveau du transport : un 413 permet à un
+    // proxy ou un CDN de couper sans lire la charge utile.
+    return Response.json(
+      { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Requête trop volumineuse." } },
+      { status: 413, headers: CORS },
+    );
+  }
+
   let corps: RequeteRpc;
   try {
     corps = await requete.json();

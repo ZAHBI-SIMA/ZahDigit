@@ -1,5 +1,6 @@
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/content/services";
+import { listerArticlesPublies } from "@/lib/db/blog";
 import { pricingPlans, pricingAddOn, formatPrice } from "@/content/offres";
 import { faqItems } from "@/content/faq";
 import { getPublishedProjects } from "@/lib/db/projects";
@@ -16,7 +17,12 @@ import { getPublishedProjects } from "@/lib/db/projects";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { video, digital } = await getPublishedProjects();
+  // Deux lectures indépendantes : les lancer ensemble évite d'attendre
+  // la première pour commencer la seconde.
+  const [{ video, digital }, articles] = await Promise.all([
+    getPublishedProjects(),
+    listerArticlesPublies(20),
+  ]);
   const u = siteConfig.url;
 
   const lignes = [
@@ -49,12 +55,24 @@ export async function GET() {
       (p) => `- [${p.name}](${u}/realisations/${p.slug}) : ${p.description}`,
     ),
     "",
+    ...(articles.length > 0
+      ? [
+          "## Blog",
+          "",
+          ...articles.map(
+            (a) => `- [${a.title}](${u}/blog/${a.slug}) : ${a.excerpt}`,
+          ),
+          "",
+        ]
+      : []),
     "## Pages",
     "",
     `- [Accueil](${u}/)`,
-    `- [Prestations](${u}/services)`,
+    `- [Prestations](${u}/#prestations)`,
     `- [Réalisations](${u}/realisations)`,
     `- [Tarifs](${u}/tarifs)`,
+    `- [Blog](${u}/blog)`,
+    `- [FAQ](${u}/faq)`,
     `- [À propos](${u}/a-propos)`,
     `- [Contact](${u}/contact) — formulaire de demande de devis`,
     "",

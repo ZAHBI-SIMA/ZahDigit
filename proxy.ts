@@ -31,6 +31,7 @@ const SESSION_COOKIE = "zd_admin_session";
 const PAGES_NEGOCIABLES = new Set([
   "/",
   "/faq",
+  "/blog",
   "/realisations",
   "/tarifs",
   "/a-propos",
@@ -43,7 +44,12 @@ export function proxy(request: NextRequest) {
   // Négociation de contenu : un agent qui demande explicitement du
   // Markdown reçoit la version Markdown. Les navigateurs n'envoient
   // jamais ce type dans Accept, le test est donc sans effet sur eux.
-  if (PAGES_NEGOCIABLES.has(pathname)) {
+  // Un article ne peut pas figurer dans une liste figée : son adresse
+  // dépend de ce qui est publié. Le motif reconnaît la forme, la route
+  // /md renvoie 404 si l'article n'existe pas ou reste en brouillon.
+  const estArticle = /^\/blog\/[a-z0-9-]+$/.test(pathname);
+
+  if (PAGES_NEGOCIABLES.has(pathname) || estArticle) {
     const accept = request.headers.get("accept") ?? "";
     const versionMarkdown = `/md${pathname === "/" ? "" : pathname}`;
 
@@ -95,9 +101,15 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/admin/:path*",
-    // Pages publiques négociables en Markdown
+    // Pages publiques négociables en Markdown.
+    //
+    // Cette liste et PAGES_NEGOCIABLES doivent rester d'accord : le
+    // matcher décide si le proxy tourne, l'ensemble décide ce qu'il
+    // fait. Un chemin ajouté au second seulement n'est jamais vu.
     "/",
     "/faq",
+    "/blog",
+    "/blog/:slug",
     "/realisations",
     "/tarifs",
     "/a-propos",

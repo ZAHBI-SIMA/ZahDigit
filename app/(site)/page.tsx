@@ -10,6 +10,8 @@ import { MethodSection } from "@/components/sections/MethodSection";
 import { DifferentiationSection } from "@/components/sections/DifferentiationSection";
 import { InsuranceCtaSection } from "@/components/sections/InsuranceCtaSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { BlogSection } from "@/components/sections/BlogSection";
+import { listerArticlesPublies } from "@/lib/db/blog";
 
 /**
  * L'accueil héritait tout du layout racine. C'était correct pour le
@@ -23,7 +25,18 @@ export const metadata: Metadata = metadonneesPage({
   chemin: "/",
 });
 
-export default function Home() {
+/**
+ * Les trois derniers articles viennent de la base. Plutôt que de rendre
+ * l'accueil à chaque visite — une requête Supabase par visiteur — la
+ * page reste pré-rendue et se régénère au plus toutes les cinq minutes.
+ * Publier un article ne dépend pas de ce délai : l'action admin appelle
+ * revalidatePath("/"), ce qui invalide la page aussitôt.
+ */
+export const revalidate = 300;
+
+export default async function Home() {
+  const derniersArticles = await listerArticlesPublies(3);
+
   return (
     <>
       {/* Le catalogue décrit la section « Nos prestations » juste
@@ -36,6 +49,7 @@ export default function Home() {
       <PricingSection />
       <MethodSection />
       <InsuranceCtaSection />
+      <BlogSection articles={derniersArticles} />
       <DifferentiationSection />
       <FinalCtaSection />
     </>

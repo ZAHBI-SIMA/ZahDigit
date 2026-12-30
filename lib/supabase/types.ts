@@ -54,6 +54,41 @@ export type ProjectRow = {
   updated_at: string;
 };
 
+/** Article de blog, géré depuis /admin/blog. */
+export type BlogPostRow = {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  /** Corps de l'article, en Markdown. */
+  content: string;
+  cover_image: string | null;
+  cover_alt: string | null;
+  author: string;
+  category: string;
+  published: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/**
+ * Commentaire d'un visiteur.
+ *
+ * `author_email` et `ip_hash` ne sortent jamais vers le public : la
+ * lecture publique passe par une projection qui ne les sélectionne pas.
+ */
+export type BlogCommentRow = {
+  id: number;
+  post_id: number;
+  author_name: string;
+  author_email: string;
+  body: string;
+  approved: boolean;
+  ip_hash: string | null;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -72,6 +107,26 @@ export type Database = {
         Row: AppSettingRow;
         Insert: { key: string; value: string; updated_at?: string };
         Update: Partial<AppSettingRow>;
+        Relationships: [];
+      };
+      blog_posts: {
+        Row: BlogPostRow;
+        Insert: Omit<BlogPostRow, "id" | "created_at" | "updated_at"> & {
+          id?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<BlogPostRow>;
+        Relationships: [];
+      };
+      blog_comments: {
+        Row: BlogCommentRow;
+        Insert: Omit<BlogCommentRow, "id" | "created_at" | "approved"> & {
+          id?: number;
+          created_at?: string;
+          approved?: boolean;
+        };
+        Update: Partial<BlogCommentRow>;
         Relationships: [];
       };
       projects: {

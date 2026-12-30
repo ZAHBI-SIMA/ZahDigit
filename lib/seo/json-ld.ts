@@ -191,3 +191,47 @@ export function filAriane(elements: { nom: string; chemin: string }[]) {
     })),
   };
 }
+
+/**
+ * Balisage d'un article de blog.
+ *
+ * `BlogPosting` plutôt que le `Article` générique : Google traite les
+ * deux, mais le premier dit en plus que le contenu appartient à un
+ * blog, ce qui vaut pour le regroupement des résultats.
+ *
+ * `author` et `publisher` pointent sur la même organisation par son
+ * identifiant plutôt que de la redécrire : un graphe qui décrit deux
+ * fois la même entité laisse le moteur deviner si c'est bien la même.
+ */
+export function articleJsonLd(article: {
+  slug: string;
+  title: string;
+  excerpt: string;
+  coverImage: string | null;
+  author: string;
+  publishedAt: string | null;
+  updatedAt: string;
+}) {
+  const url = `${siteConfig.url}/blog/${article.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": url,
+    headline: article.title,
+    description: article.excerpt,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    ...(article.coverImage ? { image: article.coverImage } : {}),
+    ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+    dateModified: article.updatedAt,
+    author: { "@type": "Organization", "@id": ID_ORGANISATION, name: article.author },
+    publisher: { "@id": ID_ORGANISATION },
+    inLanguage: "fr-CI",
+    isPartOf: {
+      "@type": "Blog",
+      "@id": `${siteConfig.url}/blog`,
+      name: `Blog ${siteConfig.name}`,
+    },
+  };
+}

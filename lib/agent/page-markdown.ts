@@ -4,6 +4,8 @@ import { pricingPlans, pricingAddOn, formatPrice } from "@/content/offres";
 import { faqItems } from "@/content/faq";
 import { methodSteps } from "@/content/methode";
 import { getPublishedProjects } from "@/lib/db/projects";
+import { articlePublieParSlug, listerArticlesPublies } from "@/lib/db/blog";
+import { dateLisible } from "@/lib/db/blog-types";
 
 /**
  * Représentation Markdown des pages publiques, pour les agents.
@@ -116,6 +118,56 @@ export async function pageMarkdown(chemin: string): Promise<string | null> {
           ]
         : []),
       ...blocFaq(),
+      ...blocContact(),
+    ].join("\n");
+  }
+
+  if (c === "/blog") {
+    const articles = await listerArticlesPublies(50);
+    return [
+      ...entete("Blog", "/blog"),
+      "Retours d'expérience sur la production vidéo publicitaire et l'UGC en Côte d'Ivoire.",
+      "",
+      ...(articles.length
+        ? [
+            "## Articles",
+            "",
+            ...articles.flatMap((a) => [
+              `### [${a.title}](${u}/blog/${a.slug})`,
+              "",
+              `${a.category}${a.publishedAt ? ` · ${dateLisible(a.publishedAt)}` : ""}`,
+              "",
+              a.excerpt,
+              "",
+            ]),
+          ]
+        : ["Aucun article publié pour le moment.", ""]),
+      ...blocContact(),
+    ].join("\n");
+  }
+
+  /**
+   * Article de blog.
+   *
+   * Le corps est déjà rédigé en Markdown : le servir tel quel évite
+   * l'aller-retour Markdown → HTML → Markdown, qui perdrait de la
+   * fidélité à chaque conversion.
+   */
+  const correspondanceArticle = /^\/blog\/([a-z0-9-]+)$/.exec(c);
+  if (correspondanceArticle) {
+    const article = await articlePublieParSlug(correspondanceArticle[1]);
+    if (!article) return null;
+
+    return [
+      ...entete(article.title, `/blog/${article.slug}`),
+      `${article.category} · ${article.author}${article.publishedAt ? ` · ${dateLisible(article.publishedAt)}` : ""}`,
+      "",
+      `> ${article.excerpt}`,
+      "",
+      article.content.trim(),
+      "",
+      "---",
+      "",
       ...blocContact(),
     ].join("\n");
   }

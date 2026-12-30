@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
 import { services } from "@/content/services";
 import { getPublishedProjects } from "@/lib/db/projects";
+import { listerArticlesPublies } from "@/lib/db/blog";
 
 /**
  * Plan du site.
@@ -18,6 +19,7 @@ import { getPublishedProjects } from "@/lib/db/projects";
 const staticRoutes = [
   "",
   "/faq",
+  "/blog",
   "/realisations",
   "/tarifs",
   "/a-propos",
@@ -30,7 +32,12 @@ const staticRoutes = [
 const prioriteBasse = new Set(["/mentions-legales", "/politique-confidentialite"]);
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { video, digital } = await getPublishedProjects();
+  // Les deux lectures sont indépendantes : les lancer ensemble évite
+  // d'attendre la première pour commencer la seconde.
+  const [{ video, digital }, articles] = await Promise.all([
+    getPublishedProjects(),
+    listerArticlesPublies(500),
+  ]);
 
   const serviceRoutes = services.map((s) => `/services/${s.slug}`);
   const projectRoutes = [...video, ...digital].map(
@@ -39,8 +46,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Un doublon dans le plan n'est pas une erreur pour un moteur, mais il
   // signale un plan construit sans regarder ce qu'il contient.
+  const articleRoutes = articles.map((a) => `/blog/${a.slug}`);
+
   const routes = Array.from(
-    new Set([...staticRoutes, ...serviceRoutes, ...projectRoutes]),
+    new Set([...staticRoutes, ...serviceRoutes, ...projectRoutes, ...articleRoutes]),
   );
 
   return routes.map((route) => ({
